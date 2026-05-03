@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Café</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☕ Gestion du Café</h1>
+            <nav>
+                <button onclick="showSection('fournisseurs')">Fournisseurs</button>
+                <button onclick="showSection('clients')">Clients</button>
+                <button onclick="showSection('produits')">Produits</button>
+                <button onclick="showSection('ventes')">Ventes</button>
+                <button onclick="showSection('achats')">Achats</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Section Fournisseurs -->
+            <section id="fournisseurs" class="active">
+                <h2>Gestion des Fournisseurs</h2>
+                <form id="form-fournisseur" class="form-container">
+                    <input type="hidden" id="fournisseur-id">
+                    <input type="text" id="fournisseur-nom" placeholder="Nom complet" required>
+                    <input type="text" id="fournisseur-rc" placeholder="RC">
+                    <input type="text" id="fournisseur-nif" placeholder="NIF">
+                    <input type="text" id="fournisseur-adresse" placeholder="Adresse">
+                    <input type="text" id="fournisseur-telephone" placeholder="Téléphone">
+                    <button type="submit">Enregistrer</button>
+                    <button type="button" onclick="resetForm('form-fournisseur')">Annuler</button>
+                </form>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Nom</th><th>RC</th><th>NIF</th><th>Adresse</th><th>Téléphone</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-fournisseurs"></tbody>
+                </table>
+            </section>
+
+            <!-- Section Clients -->
+            <section id="clients">
+                <h2>Gestion des Clients</h2>
+                <form id="form-client" class="form-container">
+                    <input type="hidden" id="client-id">
+                    <input type="text" id="client-nom" placeholder="Nom complet" required>
+                    <input type="text" id="client-rc" placeholder="RC">
+                    <input type="text" id="client-nif" placeholder="NIF">
+                    <input type="text" id="client-adresse" placeholder="Adresse">
+                    <input type="text" id="client-telephone" placeholder="Téléphone">
+                    <button type="submit">Enregistrer</button>
+                    <button type="button" onclick="resetForm('form-client')">Annuler</button>
+                </form>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Nom</th><th>RC</th><th>NIF</th><th>Adresse</th><th>Téléphone</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-clients"></tbody>
+                </table>
+            </section>
+
+            <!-- Section Produits -->
+            <section id="produits">
+                <h2>Gestion des Produits</h2>
+                <form id="form-produit" class="form-container">
+                    <input type="hidden" id="produit-id">
+                    <input type="text" id="produit-designation" placeholder="Désignation" required>
+                    <input type="number" id="produit-prix-achat" placeholder="Prix Achat" step="0.01" min="0">
+                    <select id="produit-categorie">
+                        <option value="">Sélectionner catégorie</option>
+                        <option value="Café">Café</option>
+                        <option value="Thé">Thé</option>
+                        <option value="Boisson">Boisson</option>
+                        <option value="Gateau">Gâteau</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                    <button type="submit">Enregistrer</button>
+                    <button type="button" onclick="resetForm('form-produit')">Annuler</button>
+                </form>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Désignation</th><th>Prix Achat</th><th>Catégorie</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-produits"></tbody>
+                </table>
+            </section>
+
+            <!-- Section Ventes -->
+            <section id="ventes">
+                <h2>Gestion des Ventes</h2>
+                <form id="form-vente" class="form-container">
+                    <select id="vente-client" required>
+                        <option value="">Sélectionner Client</option>
+                    </select>
+                    <select id="vente-mode-paiement" required>
+                        <option value="">Mode Paiement</option>
+                        <option value="Espèces">Espèces</option>
+                        <option value="Carte">Carte</option>
+                        <option value="Virement">Virement</option>
+                    </select>
+                    <div id="details-vente">
+                        <h3>Détails de la vente</h3>
+                        <div class="detail-row">
+                            <select class="detail-produit" required>
+                                <option value="">Produit</option>
+                            </select>
+                            <input type="number" class="detail-quantite" placeholder="Quantité" min="1" required>
+                            <input type="number" class="detail-prix" placeholder="Prix Unitaire" step="0.01" min="0" required>
+                            <button type="button" onclick="ajouterLigneVente()">+</button>
+                        </div>
+                    </div>
+                    <p>Total: <span id="vente-total">0.00</span> DA</p>
+                    <button type="submit">Enregistrer Vente</button>
+                </form>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Date</th><th>Client</th><th>Total</th><th>Paiement</th><th>Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-ventes"></tbody>
+                </table>
+            </section>
+
+            <!-- Section Achats -->
+            <section id="achats">
+                <h2>Gestion des Achats</h2>
+                <form id="form-achat" class="form-container">
+                    <input type="text" id="achat-num-facture" placeholder="Numéro Facture Fournisseur">
+                    <select id="achat-fournisseur" required>
+                        <option value="">Sélectionner Fournisseur</option>
+                    </select>
+                    <div id="details-achat">
+                        <h3>Détails de l'achat</h3>
+                        <div class="detail-row">
+                            <select class="detail-produit-achat" required>
+                                <option value="">Produit</option>
+                            </select>
+                            <input type="number" class="detail-quantite-achat" placeholder="Quantité" min="1" required>
+                            <input type="number" class="detail-prix-achat" placeholder="Prix Unitaire Achat" step="0.01" min="0" required>
+                            <button type="button" onclick="ajouterLigneAchat()">+</button>
+                        </div>
+                    </div>
+                    <p>Total: <span id="achat-total">0.00</span> DA</p>
+                    <button type="submit">Enregistrer Achat</button>
+                </form>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Date</th><th>Fournisseur</th><th>Facture</th><th>Total</th><th>Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-achats"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
